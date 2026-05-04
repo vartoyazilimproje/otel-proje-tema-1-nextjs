@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Room {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  detailName   String
+  short        String
+  description  String
+  price        Int
+  size         String
+  bed          String
+  view         String
+  roomNo       String
+  guests       String
+  capacity     Int           @default(2)
+  floorOptions String[]
+  image        String
+  galleryImage String?
+  isFeatured   Boolean       @default(false)
+  isPublished  Boolean       @default(true)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  reservations Reservation[]
+}
+
+model Amenity {
+  id          String   @id @default(cuid())
+  title       String
+  text        String
+  icon        String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteSetting {
+  id             String   @id @default("main")
+  hotelName      String   @default("Koğ Suit Otel")
+  heroTitle      String
+  heroSubtitle   String
+  heroEyebrow    String
+  heroImage      String
+  aboutTitle     String
+  aboutText      String
+  aboutImage     String
+  address        String
+  phone          String
+  email          String
+  whatsapp       String
+  mapImage       String
+  ibanBank       String
+  ibanReceiver   String
+  iban           String
+  taxRatePercent Int      @default(8)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Reservation {
+  id            String   @id @default(cuid())
+  reference     String   @unique
+  status        String   @default("PENDING")
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  roomName      String
+  roomNo        String
+  firstName     String
+  lastName      String
+  tcId          String
+  phone         String
+  email         String
+  checkIn       DateTime
+  checkOut      DateTime
+  adults        Int      @default(2)
+  children      Int      @default(0)
+  nights        Int
+  accommodation Int
+  taxes         Int
+  total         Int
+  paymentMethod String   @default("IBAN")
+  paymentNote   String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

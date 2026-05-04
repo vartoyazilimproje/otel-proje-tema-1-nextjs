@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fdf8f8;
+  color: #1c1b1b;
+}
+
+::selection {
+  background: #f0e0cc;
+  color: #171819;
+}
+
+@layer components {
+  .container-frame {
+    @apply mx-auto w-full max-w-container-max px-margin-mobile md:px-margin-desktop;
+  }
+
+  .label-caps {
+    @apply font-sans text-label-caps uppercase tracking-[0.1em] text-on-surface-variant;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-primary px-6 py-3 font-sans text-sm font-medium text-on-primary transition-colors hover:bg-primary-container;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-outline-variant bg-surface-container px-6 py-3 font-sans text-label-caps uppercase tracking-[0.1em] text-on-surface transition-colors hover:bg-surface-container-highest;
+  }
+
+  .button-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded bg-secondary px-6 py-3 font-sans text-sm font-medium text-on-secondary transition-colors hover:bg-on-secondary-container;
+  }
+
+  .field-minimal {
+    @apply w-full border-0 border-b border-outline-variant bg-transparent px-0 py-2 font-sans text-body-md text-on-surface placeholder:text-slate-500 focus:border-primary focus:ring-0;
+  }
+}
